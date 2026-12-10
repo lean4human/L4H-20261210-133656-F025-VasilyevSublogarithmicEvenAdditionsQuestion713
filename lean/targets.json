@@ -24,6 +24,30 @@
           "value": "原文用对数数量的偶数添加使一条轨道始终上升。本题考察当添加计数最终小于 $\\log N$ 的任意正倍数时，是否仍能产生发散轨道。"
         }
       },
+      "review": {
+        "boundary_cases": "The count includes its endpoints and is zero at cutoff one for positive even sets. Cutoffs below two do not change the asymptotic limit. The zeroth iterate is the identity.",
+        "correspondence": {
+          "conclusion": "The target asks whether there is a choice of the even subset and starting value for which the initial count divided by natural log tends to zero and the orbit tends to positive infinity.",
+          "correspondence": "In Lean the two ceiling maps use natural division, the count filters a closed finset interval, and Filter.Tendsto implements the two limits along natural indices.",
+          "definitions": "Section 1.1 supplies the positive integer domain, the ceiling step maps, the membership rule and the meaning of divergence. Question 7.13 itself supplies the closed interval count and little-o condition.",
+          "hypotheses": "The control set consists of all positive odds and the chosen subset of positive evens. One positive starting point may depend on that subset.",
+          "reviewer": "site-review-705hV5RF1qn52cFGbbWIct-9a4P55SDikCemj7p99_8",
+          "scope": "This review covers the existence assertion of the first sentence, its repetition on page 28 and the open status noted on page 32. The second sentence on page 33 is the independent question of the optimal logarithmic constant.",
+          "source_statement": "Question 7.13, first sentence, page 33 of the fixed preprint, asks for a set of even numbers with a sublogarithmic count whose addition to the odd set gives a map with a divergent orbit."
+        },
+        "dependencies": "The target uses the recorded definitions in Target.lean and imported Mathlib logarithm, iteration, filters and natural finset intervals. The source for the definitions is Section 1.1.",
+        "domains": "The paper uses positive integers for states and cutoffs. The Lean map works on naturals, with positive states enforced by the start and step formulas, and with real division used only in the count ratio.",
+        "evidence": {
+          "audit_sha256": "84c9f9bdae07987e7d327b4e92d4a96b3866c90c91507c5881ae8a3668632e80",
+          "owner_pull_request": 1,
+          "proposal_sha256": "116c10e4d7b94bc0fe9e542bfabdb4676c59dbbf1bc9c6239f92c130d6eec754"
+        },
+        "nonvacuity": "The empty set satisfies the count condition and the start may be one. A divergent witness, if it exists, must satisfy both limits for the same addition set.",
+        "preparer": "site-publication-32b73038f222c9e9ae47443fcfcca1ffb7c57094",
+        "reviewer": "site-review-705hV5RF1qn52cFGbbWIct-9a4P55SDikCemj7p99_8",
+        "source_sha256": "5b13c17b53aeee3ce56bc99caa4961d4d727359aca4f91d662b741fc3f803a1e",
+        "target_digest": "afb34e76d6beed62fc3a30462627f7eb1ab518868120740b30b894bcb263d58d"
+      },
       "source": {
         "authors": [
           "Oleg Vasilyev"
@@ -34,7 +58,7 @@
         "revision": "32b73038f222c9e9ae47443fcfcca1ffb7c57094",
         "sha256": "5b13c17b53aeee3ce56bc99caa4961d4d727359aca4f91d662b741fc3f803a1e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "afb34e76d6beed62fc3a30462627f7eb1ab518868120740b30b894bcb263d58d"
     }
   }
