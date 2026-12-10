@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133656-F025-VasilyevSublogarithmicEvenAdditionsQuestion713",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Can a set $A\\subseteq 2P$ of positive even integers and a positive starting point $x_0\\in P$ satisfy both conditions below?\n$$\nC_A(N)=o(\\log N)\\quad(N\\to\\infty),\n\\qquad\n\\lim_{n\\to\\infty}T_{O\\cup A}^{\\,n}(x_0)=+\\infty\n$$",
+          "title": "Vasilyev’s Question 7.13 on divergence with sublogarithmic even additions",
+          "value": "A logarithmic number of even additions suffices to make an orbit increase forever. The question asks whether general divergent orbits are possible when the count is asymptotically smaller than every positive multiple of $\\log N$."
+        },
+        "zh": {
+          "statement": "是否存在正偶数集 $A\\subseteq 2P$ 和正整数起点 $x_0\\in P$，使下列两个条件同时成立？\n$$\nC_A(N)=o(\\log N)\\quad(N\\to\\infty),\n\\qquad\n\\lim_{n\\to\\infty}T_{O\\cup A}^{\\,n}(x_0)=+\\infty\n$$",
+          "title": "加入次对数数量的偶数能否产生发散轨道（瓦西里耶夫问题 7.13）",
+          "value": "原文用对数数量的偶数添加使一条轨道始终上升。本题考察当添加计数最终小于 $\\log N$ 的任意正倍数时，是否仍能产生发散轨道。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Oleg Vasilyev"
+        ],
+        "locator": "§7, Question 7.13, first sentence, under “The distance of the Collatz map from provable behaviour,” printed and PDF p. 33.",
+        "path": "README.md",
+        "prior_credit": "Oleg Vasilyev posed Question 7.13. Proposition 6.2 gives a divergent orbit after adding the even members of an up-step chain and bounds the count by log base 3/2 of N. Corollary 6.1 shows that finite additions preserve the existence of a divergent orbit.",
+        "revision": "32b73038f222c9e9ae47443fcfcca1ffb7c57094",
+        "sha256": "5b13c17b53aeee3ce56bc99caa4961d4d727359aca4f91d662b741fc3f803a1e"
+      },
+      "state": "preparing",
+      "target_digest": "afb34e76d6beed62fc3a30462627f7eb1ab518868120740b30b894bcb263d58d"
+    }
+  }
 }
