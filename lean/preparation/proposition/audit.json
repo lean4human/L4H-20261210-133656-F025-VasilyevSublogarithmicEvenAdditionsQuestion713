@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero has remainder zero but fails the positivity test. One belongs to O, and two belongs to 2P.",
+      "clause": "parity-domains",
+      "conclusion": "The two predicates give exactly the sets O and 2P from which the step set O union A and the domain of possible additions are formed.",
+      "definitions": "The paper’s positive integers are called P in the manuscript. Remainder one defines its odd set and positivity together with remainder zero defines its even set.",
+      "dependencies": "The parity definitions use natural-number remainder, order and set comprehension.",
+      "hypotheses": "Membership in the even set requires both a positive value and divisibility by two. Membership in the odd set already implies a positive value.",
+      "nonvacuity": "Both parity sets have concrete members, and the empty subset of the even set satisfies the subset constraint.",
+      "quantifiers": "The odd and even sets are fixed by their definitions. The existential quantifier later ranges over subsets of the positive even set.",
+      "scope_and_credit": "Vasilyev uses positive integers in Section 1.1 and takes the odd set as the Collatz control set. P, O and 2P are manuscript notation for those same objects.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x equal to one the two outputs are two and one, both positive. Lean’s extra input zero is unreachable from the positive start.",
+      "clause": "up-and-down-steps",
+      "conclusion": "The set membership branch takes U on S and D on its complement, exactly as in equation (1.1). Both branches preserve positive inputs.",
+      "definitions": "Natural division by two after adding one gives the ceiling of half the original numerator. Applying this to 3x and x gives U and D respectively.",
+      "dependencies": "The formulas use natural addition, multiplication and division. The conditional uses classical decidability of membership in an arbitrary set.",
+      "hypotheses": "The manuscript uses a positive input and a subset of positive integers. Lean takes natural inputs and sets, then the goal supplies a positive start and the intended control set.",
+      "nonvacuity": "Taking the odd control set uses the U branch at one and the D branch at two, exhibiting both membership cases.",
+      "quantifiers": "For every positive input and each control set S of positive integers, membership of the current input chooses exactly one of the two steps.",
+      "scope_and_credit": "The ceiling formulas and the membership rule are Vasilyev’s Definition 1.1 on page 2. The Lean definitions represent that rule by natural arithmetic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An element of A at N contributes to the count. At N equal to one an even set contributes zero, and the extended natural cutoff zero also gives an empty interval.",
+      "clause": "closed-initial-count",
+      "conclusion": "For each positive N the number computed by initialCount is the cardinality of the paper’s intersection A with the closed interval from 1 to N.",
+      "definitions": "The natural finset Icc 1 N includes both endpoints. Filtering by membership in A and taking card counts precisely the intersection in the manuscript.",
+      "dependencies": "The definition uses the Mathlib natural interval finset and its filter and cardinality operations, with classical membership decidability.",
+      "hypotheses": "A is a set of positive even integers at the goal. No finiteness of A is needed because the interval being counted is finite.",
+      "nonvacuity": "For the permitted set consisting of two, the count is zero at cutoff one and one at cutoff two.",
+      "quantifiers": "The count is evaluated for every positive integer cutoff N with the same set A from the existence question.",
+      "scope_and_credit": "The closed interval appears explicitly in Vasilyev’s Question 7.13 and Proposition 6.2. The name initialCount records that counting function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean’s totalized real quotient at N equal to zero or one does not affect the limit along natural cutoffs tending to infinity.",
+      "clause": "sublogarithmic-limit",
+      "conclusion": "The limit is exactly the little-o condition in the first sentence of Question 7.13 because the quotient is nonnegative on the tail.",
+      "definitions": "Real.log is the natural logarithm. The count is cast to a real number and the quotient tends from the natural atTop filter to the real neighborhood of zero.",
+      "dependencies": "The formal limit uses real natural logarithm, natural-to-real coercion, and the atTop and neighborhood filters in Mathlib.",
+      "hypotheses": "The quotient concerns the same positive even set A as the orbit. On the tail N at least two, its numerator is nonnegative and its denominator is positive.",
+      "nonvacuity": "The empty set gives quotient zero and finite sets have bounded count, so the size condition by itself admits elementary examples.",
+      "quantifiers": "For every positive real epsilon there exists a threshold after which the real count divided by log N is below epsilon at all natural cutoffs.",
+      "scope_and_credit": "Vasilyev asks for little-o of log N. His Proposition 6.2 gives one logarithmic upper bound for a different size condition on a divergent example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Using greater than or equal to every natural bound gives the same limit as eventually strictly exceeding each bound by increasing the bound by one.",
+      "clause": "divergent-positive-orbit",
+      "conclusion": "The orbit tends to positive infinity, equivalent to Vasilyev’s distinct-values description for a deterministic map on positive integers.",
+      "definitions": "Function iteration of T with control set odds union A yields the orbit, beginning with the identity at iteration zero. Divergence is the atTop limit.",
+      "dependencies": "Mathlib function iteration supplies the zeroth iterate and successive composition. The natural atTop filter expresses eventual escape above all bounds.",
+      "hypotheses": "The start is strictly positive and fixes the initial value. The same A is used at every step, hence the map is deterministic and the orbit stays positive.",
+      "nonvacuity": "Taking all positive even integers makes the control set all positive integers and yields an increasing unbounded orbit. The joint target additionally requires the size condition.",
+      "quantifiers": "There is one positive start x₀. For every finite bound there is an index after which all iterates exceed that bound.",
+      "scope_and_credit": "Vasilyev defines divergence in Section 1.1, page 2. The formulation includes orbits with down steps and also permits an initially nonmonotone orbit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty or finite set A is allowed. By Corollary 6.1 the existence of a divergent orbit in those cases is equivalent to its existence for the unmodified map.",
+      "clause": "joint-existence-and-direction",
+      "conclusion": "The target asserts the positive existence proposition that links the sublogarithmic count and a divergent orbit to the very same A.",
+      "definitions": "The manuscript’s O union A is Lean’s odds union A, the step set that always sends odds up and sends exactly the chosen even inputs up.",
+      "dependencies": "The target depends on the parity, step and count definitions in the frozen Lean file and standard Mathlib iteration and limit operations.",
+      "hypotheses": "The only restrictions on the joint witnesses are the positive even subset condition, the sublogarithmic count and the positivity of the starting point.",
+      "nonvacuity": "The domain contains legitimate starts and even addition sets. The two substantive limits must hold together for the target to be true.",
+      "quantifiers": "One set A is chosen existentially, and a positive start may depend on it. The two limits then bind their own natural indices N and n.",
+      "scope_and_credit": "Oleg Vasilyev posed the first sentence of Question 7.13. Its second sentence separately asks for the smallest logarithmic constant, with Remark 6.3 supplying heuristic context.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "116c10e4d7b94bc0fe9e542bfabdb4676c59dbbf1bc9c6239f92c130d6eec754",
+  "repository": "lean4human/L4H-20261210-133656-F025-VasilyevSublogarithmicEvenAdditionsQuestion713",
+  "reviewer_operation": "site-review-705hV5RF1qn52cFGbbWIct-9a4P55SDikCemj7p99_8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independent review matched the full first sentence of Question 7.13 to the six anchored clauses. They cover the positive integer domain, both ceiling steps, the closed initial count, the little-o limit, the divergent positive orbit and the quantifiers joining them. Section 6.2 repeats this existence question and Section 6.5 records it as open in v2. The following sentence on the smallest logarithmic constant is a separately stated question.",
+  "source_digest": "5b13c17b53aeee3ce56bc99caa4961d4d727359aca4f91d662b741fc3f803a1e",
+  "target_id": "proposition"
+}

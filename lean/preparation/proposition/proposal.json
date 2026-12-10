@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P=\\{1,2,3,\\ldots\\}$, $2P=\\{2,4,6,\\ldots\\}$ and $O=\\{1,3,5,\\ldots\\}$.",
+      "id": "parity-domains",
+      "lean_fragment": "/-- The positive odd integers, viewed as a subset of the natural numbers. -/\ndef VasilyevQuestion713.odds : Set ℕ := {x | x % 2 = 1}\n\n/-- The positive even integers, viewed as a subset of the natural numbers. -/\ndef VasilyevQuestion713.evens : Set ℕ := {x | 0 < x ∧ x % 2 = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P=\\{1,2,3,\\ldots\\}$, $2P=\\{2,4,6,\\ldots\\}$ and $O=\\{1,3,5,\\ldots\\}$. For $S\\subseteq P$ and $x\\in P$, define $T_S\\colon P\\to P$ by\n$$\nU(x)=\\left\\lceil\\frac{3x}{2}\\right\\rceil,\\qquad\nD(x)=\\left\\lceil\\frac{x}{2}\\right\\rceil,\\qquad\nT_S(x)=\n\\begin{cases}\nU(x) & x\\in S,\\\\\nD(x) & x\\notin S.\n\\end{cases}\n$$",
+      "id": "up-and-down-steps",
+      "lean_fragment": "/-- The ceiling of three halves of the input. -/\ndef VasilyevQuestion713.U (x : ℕ) : ℕ := (3 * x + 1) / 2\n\n/-- The ceiling of half the input. -/\ndef VasilyevQuestion713.D (x : ℕ) : ℕ := (x + 1) / 2\n\n/-- Take the up step at members of S and the down step elsewhere. -/\nnoncomputable def VasilyevQuestion713.T (S : Set ℕ) (x : ℕ) : ℕ := by\n  classical\n  exact if x ∈ S then VasilyevQuestion713.U x else VasilyevQuestion713.D x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $N\\in P$, let $C_A(N)=\\#(A\\cap[1,N])$, with both endpoints included.",
+      "id": "closed-initial-count",
+      "lean_fragment": "/-- The number of members of A in the closed interval from 1 to N. -/\nnoncomputable def VasilyevQuestion713.initialCount (A : Set ℕ) (N : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc 1 N).filter (fun x => x ∈ A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\log$ is the natural logarithm. The little-o condition means $C_A(N)/\\log N\\to0$ as $N\\to\\infty$ through integers $N\\ge2$.",
+      "id": "sublogarithmic-limit",
+      "lean_fragment": "  ∃ A : Set ℕ, A ⊆ VasilyevQuestion713.evens ∧\n    Filter.Tendsto\n      (fun N : ℕ => (VasilyevQuestion713.initialCount A N : ℝ) / Real.log (N : ℝ))\n      Filter.atTop (nhds (0 : ℝ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $T_S^n$ for the $n$-fold iterate, with $T_S^0$ the identity. Divergence means that the orbit eventually exceeds every finite bound.",
+      "id": "divergent-positive-orbit",
+      "lean_fragment": "    (∃ x₀ : ℕ, 0 < x₀ ∧\n      Filter.Tendsto\n        (fun n : ℕ => (VasilyevQuestion713.T (VasilyevQuestion713.odds ∪ A))^[n] x₀)\n        Filter.atTop Filter.atTop)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can a set $A\\subseteq 2P$ of positive even integers and a positive starting point $x_0\\in P$ satisfy both conditions below?\n$$\nC_A(N)=o(\\log N)\\quad(N\\to\\infty),\n\\qquad\n\\lim_{n\\to\\infty}T_{O\\cup A}^{\\,n}(x_0)=+\\infty\n$$",
+      "id": "joint-existence-and-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ A : Set ℕ, A ⊆ VasilyevQuestion713.evens ∧\n    Filter.Tendsto\n      (fun N : ℕ => (VasilyevQuestion713.initialCount A N : ℝ) / Real.log (N : ℝ))\n      Filter.atTop (nhds (0 : ℝ)) ∧\n    (∃ x₀ : ℕ, 0 < x₀ ∧\n      Filter.Tendsto\n        (fun n : ℕ => (VasilyevQuestion713.T (VasilyevQuestion713.odds ∪ A))^[n] x₀)\n        Filter.atTop Filter.atTop)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-32b73038f222c9e9ae47443fcfcca1ffb7c57094",
+  "reading": {
+    "en": {
+      "contribution": "The target states the existence question as one proposition. It encodes positive even additions, counts them in closed initial intervals and uses two limits to specify their size and the behavior of a positive orbit.",
+      "credit": "Oleg Vasilyev posed this question in arXiv:2611.20344v2, Question 7.13, page 33. Corollary 6.1, Proposition 6.2 and the heuristic in Remark 6.3 are also due to Vasilyev.",
+      "motivation": "Vasilyev’s Proposition 6.2 adds the even entries of an increasing chain to the Collatz control set and produces a divergent orbit with a logarithmic upper bound on the addition count. Question 7.13 asks how much thinner a divergent modification can be.",
+      "statement": "Can a set $A\\subseteq 2P$ of positive even integers and a positive starting point $x_0\\in P$ satisfy both conditions below?\n$$\nC_A(N)=o(\\log N)\\quad(N\\to\\infty),\n\\qquad\n\\lim_{n\\to\\infty}T_{O\\cup A}^{\\,n}(x_0)=+\\infty\n$$",
+      "title": "Vasilyev’s Question 7.13 on divergence with sublogarithmic even additions"
+    },
+    "zh": {
+      "contribution": "该目标把首句写成一个存在命题，约束添加项为正偶数，在闭初段内计数，并以两个极限表达添加计数为次对数和一条正整数轨道发散。",
+      "credit": "奥列格·瓦西里耶夫在 arXiv:2611.20344v2 第 33 页第 7.13 问提出这一问题。推论 6.1、命题 6.2 和备注 6.3 的启发式也出自同一作者。",
+      "motivation": "瓦西里耶夫在命题 6.2 中将一条上升链的偶数元素加入 Collatz 控制集，由此得到一条发散轨道，并将添加计数控制在对数阶。第 7.13 问考察产生发散轨道所需的添加能否更稀疏。",
+      "statement": "是否存在正偶数集 $A\\subseteq 2P$ 和正整数起点 $x_0\\in P$，使下列两个条件同时成立？\n$$\nC_A(N)=o(\\log N)\\quad(N\\to\\infty),\n\\qquad\n\\lim_{n\\to\\infty}T_{O\\cup A}^{\\,n}(x_0)=+\\infty\n$$",
+      "title": "加入次对数数量的偶数能否产生发散轨道（瓦西里耶夫问题 7.13）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133656-F025-VasilyevSublogarithmicEvenAdditionsQuestion713",
+  "review_scope": {
+    "boundary_cases": "The count includes its endpoints and is zero at cutoff one for positive even sets. Cutoffs below two do not change the asymptotic limit. The zeroth iterate is the identity.",
+    "correspondence": {
+      "conclusion": "The target asks whether there is a choice of the even subset and starting value for which the initial count divided by natural log tends to zero and the orbit tends to positive infinity.",
+      "correspondence": "In Lean the two ceiling maps use natural division, the count filters a closed finset interval, and Filter.Tendsto implements the two limits along natural indices.",
+      "definitions": "Section 1.1 supplies the positive integer domain, the ceiling step maps, the membership rule and the meaning of divergence. Question 7.13 itself supplies the closed interval count and little-o condition.",
+      "hypotheses": "The control set consists of all positive odds and the chosen subset of positive evens. One positive starting point may depend on that subset.",
+      "reviewer": "site-review-705hV5RF1qn52cFGbbWIct-9a4P55SDikCemj7p99_8",
+      "scope": "This review covers the existence assertion of the first sentence, its repetition on page 28 and the open status noted on page 32. The second sentence on page 33 is the independent question of the optimal logarithmic constant.",
+      "source_statement": "Question 7.13, first sentence, page 33 of the fixed preprint, asks for a set of even numbers with a sublogarithmic count whose addition to the odd set gives a map with a divergent orbit."
+    },
+    "dependencies": "The target uses the recorded definitions in Target.lean and imported Mathlib logarithm, iteration, filters and natural finset intervals. The source for the definitions is Section 1.1.",
+    "domains": "The paper uses positive integers for states and cutoffs. The Lean map works on naturals, with positive states enforced by the start and step formulas, and with real division used only in the count ratio.",
+    "nonvacuity": "The empty set satisfies the count condition and the start may be one. A divergent witness, if it exists, must satisfy both limits for the same addition set.",
+    "preparer": "site-publication-32b73038f222c9e9ae47443fcfcca1ffb7c57094",
+    "reviewer": "site-review-705hV5RF1qn52cFGbbWIct-9a4P55SDikCemj7p99_8",
+    "source_sha256": "5b13c17b53aeee3ce56bc99caa4961d4d727359aca4f91d662b741fc3f803a1e",
+    "target_digest": "afb34e76d6beed62fc3a30462627f7eb1ab518868120740b30b894bcb263d58d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oleg Vasilyev"
+    ],
+    "locator": "§7, Question 7.13, first sentence, under “The distance of the Collatz map from provable behaviour,” printed and PDF p. 33.",
+    "path": "README.md",
+    "prior_credit": "Oleg Vasilyev posed Question 7.13. Proposition 6.2 gives a divergent orbit after adding the even members of an up-step chain and bounds the count by log base 3/2 of N. Corollary 6.1 shows that finite additions preserve the existence of a divergent orbit.",
+    "revision": "32b73038f222c9e9ae47443fcfcca1ffb7c57094",
+    "sha256": "5b13c17b53aeee3ce56bc99caa4961d4d727359aca4f91d662b741fc3f803a1e"
+  },
+  "source_digest": "5b13c17b53aeee3ce56bc99caa4961d4d727359aca4f91d662b741fc3f803a1e",
+  "sources": {
+    "README.md": {
+      "sha256": "5b13c17b53aeee3ce56bc99caa4961d4d727359aca4f91d662b741fc3f803a1e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.Logic.Function.Iterate\nimport Mathlib.Order.Filter.AtTopBot.Basic\nimport Mathlib.Order.Interval.Finset.Nat\n\nopen scoped Function\n\n/-- The positive odd integers, viewed as a subset of the natural numbers. -/\ndef VasilyevQuestion713.odds : Set ℕ := {x | x % 2 = 1}\n\n/-- The positive even integers, viewed as a subset of the natural numbers. -/\ndef VasilyevQuestion713.evens : Set ℕ := {x | 0 < x ∧ x % 2 = 0}\n\n/-- The ceiling of three halves of the input. -/\ndef VasilyevQuestion713.U (x : ℕ) : ℕ := (3 * x + 1) / 2\n\n/-- The ceiling of half the input. -/\ndef VasilyevQuestion713.D (x : ℕ) : ℕ := (x + 1) / 2\n\n/-- Take the up step at members of S and the down step elsewhere. -/\nnoncomputable def VasilyevQuestion713.T (S : Set ℕ) (x : ℕ) : ℕ := by\n  classical\n  exact if x ∈ S then VasilyevQuestion713.U x else VasilyevQuestion713.D x\n\n/-- The number of members of A in the closed interval from 1 to N. -/\nnoncomputable def VasilyevQuestion713.initialCount (A : Set ℕ) (N : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc 1 N).filter (fun x => x ∈ A)).card\n\n/-- The existence question in the first sentence of Question 7.13, arXiv:2611.20344v2. -/\ndef wishpool_target_prop : Prop :=\n  ∃ A : Set ℕ, A ⊆ VasilyevQuestion713.evens ∧\n    Filter.Tendsto\n      (fun N : ℕ => (VasilyevQuestion713.initialCount A N : ℝ) / Real.log (N : ℝ))\n      Filter.atTop (nhds (0 : ℝ)) ∧\n    (∃ x₀ : ℕ, 0 < x₀ ∧\n      Filter.Tendsto\n        (fun n : ℕ => (VasilyevQuestion713.T (VasilyevQuestion713.odds ∪ A))^[n] x₀)\n        Filter.atTop Filter.atTop)\n",
+    "state": "preparing",
+    "target_digest": "afb34e76d6beed62fc3a30462627f7eb1ab518868120740b30b894bcb263d58d"
+  },
+  "target_id": "proposition"
+}
